@@ -1,0 +1,49 @@
+:root {
+  --p: #c49a6c;
+  --s: #8b93a3;
+  --w: #f8fafc;
+  --bg: #0b0f17;
+  --a: #d6b48c;
+  --g: linear-gradient(135deg, #c49a6c 0%, #a98259 100%);
+  --b: #171c27;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--normal);
+  background-color: var(--bg);
+  color: var(--w);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.color {
+  color: var(--p);
+  cursor: pointer;
+}
+.bold {
+  font-weight: 600;
+}
+.strike {
+  text-decoration: line-through;
+}
+h1,
+h2 {
+  font-family: var(--special);
+}
+
+::selection {
+  background-color: var(--bg);
+  color: var(--p);
+}

@@ -1,0 +1,460 @@
+@use "../utilities.module" as *;
+
+.hero {
+  min-height: 780px;
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: $bg;
+  color: $color-primary;
+  padding: 100px 7% 90px;
+}
+
+// Background Elements
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backgroundGlow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  top: -250px;
+  right: -100px;
+
+  background: radial-gradient(circle, rgba($p, 0.13), transparent 70%);
+
+  filter: blur(20px);
+}
+
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+
+  background-image:
+    linear-gradient(to right, $w 1px, transparent 1px),
+    linear-gradient(to bottom, $w 1px, transparent 1px);
+
+  background-size: 75px 75px;
+}
+
+.backgroundRing {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border: 1px solid rgba($p, 0.09);
+  border-radius: 50%;
+  right: -350px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba($p, 0.07);
+    border-radius: 50%;
+    inset: 55px;
+  }
+
+  &::after {
+    inset: 110px;
+  }
+}
+
+// Main Layout
+.heroInner {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 80px;
+}
+
+// Content
+.content {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 0.9s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: $color-secondary;
+
+  margin-bottom: 30px;
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $p;
+  box-shadow: 0 0 12px rgba($p, 0.5);
+}
+
+.heading {
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  font-weight: 600;
+  margin: 0;
+  color: $color-primary;
+
+  > span {
+    display: inline-block;
+  }
+}
+
+.headingAccent {
+  color: $p;
+}
+
+.description {
+  max-width: 480px;
+  margin: 28px 0 35px;
+
+  color: $color-secondary;
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+// Buttons
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  padding: 16px 22px;
+
+  background: $p;
+  color: $bg;
+  border: 1px solid $p;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: $transition-smooth;
+
+  &:hover {
+    background: cwb($p, 8%);
+    transform: translateY(-3px);
+  }
+}
+
+.arrow {
+  font-size: 17px;
+}
+
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 16px 5px;
+
+  background: transparent;
+  color: $color-primary;
+  border: none;
+
+  font-size: 12px;
+  cursor: pointer;
+  transition: $transition-smooth;
+
+  &:hover {
+    color: $p;
+  }
+}
+
+.secondaryArrow {
+  font-size: 17px;
+}
+
+// Tags
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 65px;
+}
+
+.tag {
+  color: $color-secondary;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+
+  padding: 9px 12px;
+
+  border: 1px solid rgba($color-border, 0.5);
+}
+
+// Image Section
+.visual {
+  position: relative;
+  padding: 20px 25px 35px 0;
+}
+
+.visualFrame {
+  position: relative;
+  height: 510px;
+
+  border: 1px solid rgba($p, 0.2);
+  padding: 12px;
+
+  background: rgba($b, 0.7);
+}
+
+.visualImage {
+  height: 100%;
+  width: 100%;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: $b;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s ease;
+}
+
+.visualFrame:hover .photo {
+  transform: scale(1.04);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 23, 0.05),
+    rgba(11, 15, 23, 0.65)
+  );
+}
+
+.imageLabel {
+  position: absolute;
+  z-index: 2;
+
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: rgba($w, 0.75);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+// Floating Card
+.floatingCard {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 65px;
+  left: -65px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 20px 24px;
+
+  background: $bg-card;
+  border: 1px solid rgba($p, 0.2);
+
+  box-shadow: 0 15px 50px rgba(#000, 0.25);
+}
+
+.cardIcon {
+  font-size: 25px;
+  color: $p;
+}
+
+.floatingCard div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  strong {
+    font-size: 12px;
+    color: $color-primary;
+  }
+
+  span {
+    font-size: 10px;
+    color: $color-secondary;
+  }
+}
+
+// Image Caption
+.visualCaption {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 18px;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: $color-secondary;
+}
+
+// Bottom Bar
+.bottomBar {
+  position: absolute;
+  bottom: 25px;
+  left: 7%;
+  right: 7%;
+
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 18px;
+  border-top: 1px solid rgba($color-border, 0.3);
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: $color-secondary;
+}
+
+.bottomIndicator {
+  color: $p;
+}
+
+// Tablet
+@media (max-width: 1000px) {
+  .heroInner {
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: clamp(42px, 6vw, 62px);
+    letter-spacing: -2.5px;
+  }
+
+  .visualFrame {
+    height: 420px;
+  }
+
+  .floatingCard {
+    left: -30px;
+  }
+}
+
+// Mobile
+@media (max-width: 700px) {
+  .hero {
+    padding: 110px 6% 90px;
+    min-height: auto;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .heading {
+    font-size: clamp(42px, 11vw, 60px);
+    letter-spacing: -2.5px;
+  }
+
+  .description {
+    font-size: 14px;
+    max-width: 420px;
+  }
+
+  .tags {
+    margin-top: 40px;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 8px;
+    padding: 8px;
+  }
+
+  .visual {
+    padding: 10px 10px 30px 0;
+  }
+
+  .visualFrame {
+    height: 390px;
+  }
+
+  .floatingCard {
+    left: -10px;
+    bottom: 50px;
+    padding: 15px;
+  }
+
+  .imageLabel {
+    flex-direction: column;
+  }
+
+  .bottomBar {
+    left: 6%;
+    right: 6%;
+    font-size: 8px;
+  }
+}
+
+// Small Mobile
+@media (max-width: 380px) {
+  .heading {
+    font-size: 39px;
+  }
+
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .visualFrame {
+    height: 320px;
+  }
+
+  .bottomIndicator {
+    display: none;
+  }
+}

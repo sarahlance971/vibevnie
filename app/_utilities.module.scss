@@ -1,0 +1,89 @@
+@use "sass:color";
+
+@function cwo($color, $opacity) {
+  $ncolor: rgba($color, $opacity);
+  @return $ncolor;
+}
+
+@function cwb($color, $brightness) {
+  $ncolor: color.adjust($color, $lightness: $brightness);
+  @return $ncolor;
+}
+$text-main: #12171f; // Slate grey for body text
+
+// Layout & Transitions
+$container-max: 1200px;
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Breakpoints
+$tablet: 768px;
+
+$p: #c49a6c;
+$s: #8b93a3;
+$w: #f8fafc;
+$bg: #0b0f17;
+$a: #d6b48c;
+$g: linear-gradient(135deg, #c49a6c 0%, #a98259 100%);
+$b: #171c27;
+
+// Variables Dark
+$bg-page: #1a1a1a;
+$bg-card: #202124;
+$color-primary: #e8eaed;
+$color-secondary: #9aa0a6;
+$color-accent: #8ab4f8;
+$color-accent-hover: #aecbfa;
+$color-border: #5f6368;
+
+// Variables Light
+// $bg-page: #f1f3f4;
+// $bg-card: #ffffff;
+// $color-primary: #202124;
+// $color-secondary: #5f6368;
+// $color-accent: #1a73e8;
+// $color-accent-hover: #1557b0;
+// $color-border: #dadce0;
+
+$font-family: var(--google);
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes loader {
+  0% {
+    left: 0%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+
+  outline: none;
+  border: none;
+  text-align: center;
+  background: $p;
+  color: $w;
+  position: relative;
+  font-weight: 500;
+
+  transition: 0.75s;
+  overflow: hidden;
+  cursor: pointer;
+  &:hover {
+    scale: 1.02;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}

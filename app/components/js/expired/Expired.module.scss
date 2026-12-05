@@ -1,0 +1,71 @@
+@use "../../../utilities.module" as *;
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: $bg;
+  padding: 1.5rem;
+}
+
+.card {
+  background: cwb($bg, 5%);
+  border: 2px solid cwb($bg, 10%);
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba($b, 0.08);
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: $a;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $p;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-size: 1rem;
+
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.button {
+  display: block;
+  background: $g;
+  color: $w;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba($s, 0.3);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba($s, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
